@@ -1,13 +1,23 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check, Clock3, Leaf, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Clock3, Leaf, Users, Utensils, Sparkles } from "lucide-react";
+import { BUSINESS } from "@/constants/business";
+import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Catering Services in Madurai",
+  title: "Catering Services in Madurai | Bulk Idly & Mini Tiffin",
   description:
-    "Explore CookOnStay catering packages in Madurai for family gatherings, functions, colleges, workplaces and group food requirements. Packages shown serve 10 persons.",
+    "Looking for catering in Madurai? CookOnStay offers bulk idly at ₹6 each (minimum 100) and mini tiffin at ₹75 per person (minimum 50), plus group catering packages.",
   alternates: { canonical: "/catering" },
+  openGraph: {
+    type: "website",
+    url: "/catering",
+    title: "Catering Services in Madurai | CookOnStay",
+    description:
+      "Bulk idly orders from ₹6 each and mini tiffin at ₹75 per person for functions and gatherings in Madurai.",
+    images: [{ url: "/images/og-image.webp", width: 1200, height: 630, alt: "CookOnStay catering in Madurai" }],
+  },
 };
 
 const cateringMenu = [
@@ -28,8 +38,49 @@ const steps = [
 ];
 
 export default function CateringPage() {
+  const cateringStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${SITE_URL}/catering#service`,
+        name: "Small Function Catering and Bulk Food Orders",
+        serviceType: "Catering",
+        provider: { "@id": `${SITE_URL}/#restaurant` },
+        areaServed: { "@type": "City", name: "Madurai" },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "CookOnStay Small Function Offers",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              name: "Bulk Idly Order",
+              price: "6",
+              priceCurrency: "INR",
+              description: "₹6 per idly. Minimum order: 100 idlis. Chutney and sambar are not included.",
+              itemOffered: { "@type": "Service", name: "Bulk idly supply" },
+            },
+            {
+              "@type": "Offer",
+              name: "Mini Tiffin Catering",
+              price: "75",
+              priceCurrency: "INR",
+              description: "₹75 per person. Minimum order: 50 persons. Includes 2 idlis, half portion of ven pongal, 1 vada and 1 mini sweet.",
+              itemOffered: { "@type": "Service", name: "Mini tiffin catering" },
+            },
+          ],
+        },
+      },
+    ],
+  };
+
   return (
-    <main className="catering-page w-full overflow-hidden bg-[#f8f7f2]">
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(cateringStructuredData).replace(/</g, "\\u003c") }}
+      />
+      <main className="catering-page w-full overflow-hidden bg-[#f8f7f2]">
       <section className="catering-hero relative isolate">
         <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:min-h-[650px] lg:grid-cols-[1.02fr_.98fr] lg:gap-4 lg:px-14 lg:py-20 xl:px-20">
           <div className="relative z-10 max-w-2xl">
@@ -46,8 +97,8 @@ export default function CateringPage() {
               <Link href="#catering-menu" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#176b45] px-6 py-3 text-sm font-bold text-white shadow-[0_14px_30px_rgba(23,107,69,.2)] transition hover:-translate-y-1 hover:bg-[#125638]">
                 Explore packages <ArrowDown size={17} />
               </Link>
-              <Link href="/contact" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl border border-[#dce3dc] bg-white px-6 py-3 text-sm font-bold text-[#176b45] transition hover:-translate-y-1 hover:border-[#176b45]/40">
-                Make an enquiry <ArrowRight size={17} />
+              <Link href="#small-functions" className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl border border-[#dce3dc] bg-white px-6 py-3 text-sm font-bold text-[#176b45] transition hover:-translate-y-1 hover:border-[#176b45]/40">
+                Small function offers <ArrowRight size={17} />
               </Link>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 border-t border-[#dfe4df] pt-6 text-xs font-semibold text-[#69736d]">
@@ -73,6 +124,72 @@ export default function CateringPage() {
           </div>
         </div>
         <div className="catering-hero-bottomline" />
+      </section>
+
+      <section id="small-functions" className="scroll-mt-24 border-y border-[#e8e8df] bg-white px-5 py-16 sm:px-8 sm:py-20 lg:px-14 xl:px-20">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#fff1df] px-4 py-2 text-[10px] font-black uppercase tracking-[.2em] text-[#c66a13]">
+              <Sparkles size={14} /> Made for your special occasions
+            </span>
+            <h2 className="mt-4 text-3xl font-black tracking-[-.05em] text-[#172019] sm:text-5xl">
+              Customize your dishes for <span className="text-[#176b45]">small functions.</span>
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-[#69736d] sm:text-base">
+              Hosting a family get-together, housewarming, birthday or office event? Choose a simple, tasty option that works for your gathering.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+            <article className="relative overflow-hidden rounded-[28px] border border-[#dce9df] bg-[#f5faf6] p-7 sm:p-9">
+              <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#dcefe1]" />
+              <div className="relative">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#176b45] text-white"><Utensils size={22} /></span>
+                <p className="mt-6 text-[10px] font-black uppercase tracking-[.2em] text-[#176b45]">Bulk order special</p>
+                <h3 className="mt-2 text-2xl font-black tracking-[-.04em] text-[#172019] sm:text-3xl">Idly – just ₹6 each</h3>
+                <p className="mt-3 text-sm leading-7 text-[#69736d]">A simple bulk idly option for functions, gatherings and group orders.</p>
+                <div className="mt-6 flex flex-wrap items-end gap-3">
+                  <strong className="text-4xl font-black tracking-[-.06em] text-[#176b45]">₹6<span className="ml-1 text-sm font-bold tracking-normal text-[#69736d]">/ idly</span></strong>
+                  <span className="mb-1 rounded-full bg-[#e3f1e6] px-3 py-1.5 text-[10px] font-black uppercase tracking-[.12em] text-[#176b45]">Minimum 100 idlis</span>
+                </div>
+                <div className="mt-6 rounded-2xl border border-[#dce9df] bg-white/80 p-4">
+                  <p className="text-xs font-bold text-[#35443a]">Please note</p>
+                  <p className="mt-1 text-sm text-[#69736d]">Chutney and sambar are not included.</p>
+                </div>
+                <a href={`${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi CookOnStay, I would like to enquire about the bulk idly order (minimum 100 idlis at ₹6 each).")}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#176b45] px-5 py-3 text-sm font-black text-white transition hover:bg-[#125638] sm:w-auto">
+                  Enquire for bulk idly <ArrowRight size={17} />
+                </a>
+              </div>
+            </article>
+
+            <article className="relative overflow-hidden rounded-[28px] border border-[#f0dfc9] bg-[#fff9f1] p-7 sm:p-9">
+              <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full bg-[#ffebd2]" />
+              <div className="relative">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#f28c28] text-white"><Users size={22} /></span>
+                <p className="mt-6 text-[10px] font-black uppercase tracking-[.2em] text-[#c66a13]">Morning &amp; dinner special</p>
+                <h3 className="mt-2 text-2xl font-black tracking-[-.04em] text-[#172019] sm:text-3xl">Mini Tiffin – ₹75 / person</h3>
+                <p className="mt-3 text-sm leading-7 text-[#69736d]">A mini tiffin combo for your small functions and special gatherings.</p>
+                <div className="mt-6 flex flex-wrap items-end gap-3">
+                  <strong className="text-4xl font-black tracking-[-.06em] text-[#c66a13]">₹75<span className="ml-1 text-sm font-bold tracking-normal text-[#69736d]">/ person</span></strong>
+                  <span className="mb-1 rounded-full bg-[#ffebd2] px-3 py-1.5 text-[10px] font-black uppercase tracking-[.12em] text-[#a85a10]">Minimum 50 persons</span>
+                </div>
+                <div className="mt-6 rounded-2xl border border-[#f0dfc9] bg-white/80 p-4">
+                  <p className="text-xs font-bold text-[#35443a]">Each person gets</p>
+                  <ul className="mt-3 grid grid-cols-2 gap-2 text-sm text-[#69736d]">
+                    <li className="flex items-center gap-2"><Check size={15} className="text-[#176b45]" /> 2 Idlis</li>
+                    <li className="flex items-center gap-2"><Check size={15} className="text-[#176b45]" /> ½ Pongal</li>
+                    <li className="flex items-center gap-2"><Check size={15} className="text-[#176b45]" /> 1 Vada</li>
+                    <li className="flex items-center gap-2"><Check size={15} className="text-[#176b45]" /> 1 Mini sweet</li>
+                  </ul>
+                </div>
+                <a href={`${BUSINESS.whatsapp}?text=${encodeURIComponent("Hi CookOnStay, I would like to enquire about the Mini Tiffin package at ₹75 per person for a minimum of 50 persons.")}`} target="_blank" rel="noreferrer" className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#f28c28] px-5 py-3 text-sm font-black text-white transition hover:bg-[#df7919] sm:w-auto">
+                  Enquire for mini tiffin <ArrowRight size={17} />
+                </a>
+              </div>
+            </article>
+          </div>
+          <p className="mt-6 text-center text-xs leading-6 text-[#818b84]">Advance enquiry is recommended. Please contact us to confirm your function date, quantity and availability.</p>
+        </div>
       </section>
 
       <section id="catering-menu" className="scroll-mt-24 px-5 py-16 sm:px-8 sm:py-20 lg:px-14 xl:px-20">
@@ -157,6 +274,7 @@ export default function CateringPage() {
           </div>
         </div>
       </section>
-    </main>
+      </main>
+    </>
   );
 }

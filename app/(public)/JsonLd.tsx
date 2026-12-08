@@ -4,22 +4,19 @@ import { SITE_URL } from "@/lib/site";
 export default function JsonLd() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "FoodEstablishment",
-    "@id": `${SITE_URL}/#business`,
+    "@type": "Restaurant",
+    "@id": `${SITE_URL}/#restaurant`,
     name: BUSINESS.name,
+    legalName: BUSINESS.legalName,
     url: SITE_URL,
     logo: `${SITE_URL}/icons/icon.png`,
     image: `${SITE_URL}/images/og-image.webp`,
     description:
-      "CookOnStay offers South Indian everyday food, catering packages and bulk food services in Madurai, Tamil Nadu.",
-    servesCuisine: ["South Indian", "Indian"],
+      "CookOnStay serves South Indian food and provides catering, mini tiffin and bulk idly orders in Madurai, Tamil Nadu.",
+    servesCuisine: ["South Indian", "Indian", "Vegetarian"],
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
     hasMap: BUSINESS.mapUrl,
-    areaServed: {
-      "@type": "City",
-      name: "Madurai",
-    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "106A, Panthadi 9th Street, Thavittusandhai",
@@ -33,7 +30,27 @@ export default function JsonLd() {
       latitude: 9.9117536,
       longitude: 78.1224211,
     },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "https://schema.org/Monday",
+          "https://schema.org/Tuesday",
+          "https://schema.org/Wednesday",
+          "https://schema.org/Thursday",
+          "https://schema.org/Friday",
+          "https://schema.org/Saturday",
+        ],
+        opens: "19:00",
+        closes: "22:00",
+      },
+    ],
     sameAs: [BUSINESS.instagram, BUSINESS.facebook, BUSINESS.linkedin],
+    hasMenu: `${SITE_URL}/menu`,
+    areaServed: {
+      "@type": "City",
+      name: "Madurai",
+    },
   };
 
   return (

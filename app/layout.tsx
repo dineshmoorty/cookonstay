@@ -8,23 +8,23 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "CookOnStay | Food & Catering in Madurai",
+    default: "South Indian Food & Catering in Madurai | CookOnStay",
     template: "%s | CookOnStay",
   },
 
   description:
-    "Explore CookOnStay in Madurai for South Indian everyday food, catering packages and bulk food orders for colleges, workplaces and events.",
+    "Discover South Indian food in Madurai with CookOnStay. Explore everyday idly, pongal and rice varieties, catering packages, bulk idly orders and mini tiffin for functions.",
 
   applicationName: "CookOnStay",
 
   keywords: [
     "CookOnStay",
-    "food in Madurai",
-    "South Indian food Madurai",
-    "catering services Madurai",
+    "South Indian food in Madurai",
+    "catering services in Madurai",
+    "bulk idly order Madurai",
+    "mini tiffin catering Madurai",
+    "small function catering Madurai",
     "bulk food orders Madurai",
-    "college catering Madurai",
-    "office lunch Madurai",
   ],
 
   authors: [{ name: "CookOnStay" }],
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "CookOnStay",
-    title: "CookOnStay | Food & Catering in Madurai",
+    title: "South Indian Food & Catering in Madurai | CookOnStay",
     description:
-      "South Indian everyday food, catering packages and bulk food orders in Madurai.",
+      "South Indian everyday food, bulk idly orders and mini tiffin catering for functions in Madurai.",
     images: [
       {
         url: "/images/og-image.webp",
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "CookOnStay | Food & Catering in Madurai",
+    title: "South Indian Food & Catering in Madurai | CookOnStay",
     description:
-      "South Indian everyday food, catering packages and bulk food orders in Madurai.",
+      "South Indian everyday food, bulk idly orders and mini tiffin catering for functions in Madurai.",
     images: ["/images/og-image.webp"],
   },
 

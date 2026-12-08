@@ -5,9 +5,9 @@ import { MENU_FAQS } from "@/constants/menuFaq";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "South Indian Food Menu in Madurai",
+  title: "South Indian Food Menu in Madurai | CookOnStay",
   description:
-    "Explore CookOnStay's South Indian food menu in Madurai, including idli, pongal, meals, biryani and rice varieties with listed prices.",
+    "Explore CookOnStay's South Indian food menu in Madurai, including idly, mini tiffin, pongal, veg meals, biryani and rice varieties with listed prices.",
   alternates: {
     canonical: "/menu",
   },

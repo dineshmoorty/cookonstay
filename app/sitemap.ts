@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 
-// Update this date whenever the public website content receives a meaningful edit.
-const contentUpdatedAt = new Date("2026-11-17T00:00:00+05:30");
+// Keep sitemap timestamps current whenever this route is regenerated.
+const contentUpdatedAt = new Date("2026-12-08T00:00:00+05:30");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

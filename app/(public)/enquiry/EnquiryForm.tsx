@@ -168,6 +168,27 @@ export default function EnquiryPage() {
               <span><strong className="block text-white">Business hours</strong>{BUSINESS.hours}</span>
             </div>
             <p className="mt-4 text-xs leading-5 text-[#c3e1ce]">Please contact us to confirm current availability and service timings.</p>
+
+            {/* Business identity for customer and payment-provider verification */}
+            <div className="mt-7 rounded-2xl border border-white/15 bg-white/10 p-5">
+              <p className="text-[10px] font-black uppercase tracking-[.18em] text-[#c3e1ce]">
+                Registered business details
+              </p>
+              <dl className="mt-3 space-y-3 text-sm">
+                <div>
+                  <dt className="text-xs text-[#c3e1ce]">Legal business / trade name</dt>
+                  <dd className="mt-1 font-bold text-white">COOKONSTAY</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[#c3e1ce]">Business constitution</dt>
+                  <dd className="mt-1 font-semibold text-white">Proprietorship</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-[#c3e1ce]">Udyam Registration Number</dt>
+                  <dd className="mt-1 font-semibold text-white">{BUSINESS.msme}</dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </aside>
 
